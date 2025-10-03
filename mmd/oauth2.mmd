@@ -1,0 +1,15 @@
+sequenceDiagram
+    participant U as 用户(User)
+    participant C as 客户端(Client)
+    participant AS as 授权服务器(Authorization Server)
+    participant RS as 资源服务器(Resource Server)
+
+    U->>C: 访问应用
+    C->>AS: 重定向到登录页面
+    U->>AS: 输入用户名密码认证
+    AS->>C: 返回授权码
+    C->>AS: 使用授权码换取访问令牌
+    AS->>C: 返回JWT访问令牌
+    C->>RS: 携带访问令牌请求API
+    RS->>RS: 验证JWT令牌有效性
+    RS->>C: 返回受保护资源

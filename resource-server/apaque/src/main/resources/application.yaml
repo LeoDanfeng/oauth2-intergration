@@ -1,0 +1,16 @@
+server:
+  port: 8082
+
+logging:
+  level:
+    org.springframework.security: DEBUG
+    org.springframework.web: DEBUG
+    org.springframework.security.oauth2: TRACE
+spring:
+  security:
+    oauth2:
+      resourceserver:
+        opaque:
+          introspection-uri: http://localhost:9000/oauth2/introspect
+          introspection-client-id: login-client
+          introspection-client-secret: openid-connect
